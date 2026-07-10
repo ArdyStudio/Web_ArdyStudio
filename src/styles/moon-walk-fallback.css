@@ -1,0 +1,30 @@
+/* Moon-walk fallback background — matches the cinematic deep-navy tunnel aesthetic */
+.moon-walk-fallback {
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(207, 227, 239, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(168, 196, 216, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(74, 106, 138, 0.15) 0%, transparent 40%),
+    linear-gradient(180deg, #060d16 0%, #0a1220 30%, #111e2d 60%, #0a1220 100%);
+}
+
+.moon-walk-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(168, 196, 216, 0.02) 40px,
+      rgba(168, 196, 216, 0.02) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(168, 196, 216, 0.02) 40px,
+      rgba(168, 196, 216, 0.02) 41px
+    );
+  pointer-events: none;
+}
