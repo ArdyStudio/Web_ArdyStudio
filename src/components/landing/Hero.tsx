@@ -9,12 +9,14 @@ interface HeroProps {
 export default function Hero({ onOrderClick }: HeroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [tierCount, setTierCount] = useState<number>(3); 
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
   });
 
-  const yContent = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+  const yContent = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   useEffect(() => {
@@ -35,129 +37,98 @@ export default function Hero({ onOrderClick }: HeroProps) {
     <section
       ref={ref}
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent pt-32 pb-12 px-6 md:px-16"
     >
-      {/* BACKGROUND GAMBAR & OVERLAY SOLID DIHAPUS AGAR VIDEO DI BELAKANGNYA TEMBUS */}
-      <div className="absolute inset-0 z-0 bg-transparent pointer-events-none">
-        {/* Overlay tipis transparan agar teks putih tetap mudah dibaca di atas video */}
-        <div className="absolute inset-0 bg-navy-950/40" /> 
+      <div className="absolute inset-0 z-0 bg-transparent pointer-events-none" />
+
+      {/* 1. EFEK ICON MELAYANG (POSISI SUDAH DISIMETRISKAN) */}
+      <div className="absolute inset-0 z-10 pointer-events-none" style={parallax(20)}>
+        {/* SISI KIRI */}
+        <div className="absolute top-[56%] left-[41%] w-9 h-9 rounded-xl glass-lighter animate-float flex items-center justify-center shadow-glow-sm opacity-60">
+          <Code2 size={16} className="text-steel-300" />
+        </div>
+        <div className="absolute top-[64%] left-[42%] w-8 h-8 rounded-lg glass-lighter animate-float flex items-center justify-center shadow-glow-sm opacity-50">
+          <Zap size={12} className="text-portal-glow" />
+        </div>
+
+        {/* SISI KANAN */}
+        <div className="absolute top-[60%] right-[41.5%] w-9 h-9 rounded-full glass-lighter animate-float-delay flex items-center justify-center shadow-glow-sm opacity-50">
+          <Layers size={14} className="text-portal-mid" />
+        </div>
+        <div className="absolute top-[68%] right-[42.5%] w-8 h-8 rounded-lg glass-lighter animate-float-delay flex items-center justify-center shadow-glow-sm opacity-40">
+          <Sparkles size={12} className="text-steel-200" />
+        </div>
       </div>
 
-      {/* Floating decorative elements with parallax */}
-      <div className="absolute inset-0 z-10 pointer-events-none" style={parallax(15)}>
-        <div className="absolute top-1/4 left-[10%] w-20 h-20 rounded-2xl glass-lighter animate-float flex items-center justify-center shadow-glow-sm">
-          <Code2 size={32} className="text-steel-300" />
-        </div>
-        <div className="absolute top-1/3 right-[12%] w-16 h-16 rounded-full glass-lighter animate-float-delay flex items-center justify-center shadow-glow-sm">
-          <Layers size={26} className="text-portal-mid" />
-        </div>
-        <div className="absolute bottom-1/4 left-[15%] w-14 h-14 rounded-xl glass-lighter animate-float flex items-center justify-center shadow-glow-sm">
-          <Zap size={22} className="text-portal-glow" />
-        </div>
-        <div className="absolute bottom-1/3 right-[18%] w-12 h-12 rounded-lg glass-lighter animate-float-delay flex items-center justify-center shadow-glow-sm">
-          <Sparkles size={20} className="text-steel-200" />
-        </div>
-      </div>
-
-      {/* Animated gradient blobs */}
-      <div className="absolute inset-0 z-5 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-steel-600/10 blur-[120px] animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-portal-mid/8 blur-[100px] animate-pulse-glow" />
-      </div>
-
-      {/* Content */}
+      {/* 2. GRID UTAMA */}
       <motion.div
         style={{ y: yContent, opacity }}
-        className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        className="relative z-20 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-4 items-center"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-lighter mb-6"
-        >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-medium text-steel-200 tracking-wide">
-            Available for new projects — 2026
-          </span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.7 }}
-          className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] mb-6"
-        >
-          <span className="text-gradient-bright">Websites that</span>
-          <br />
-          <span className="text-gradient">demand attention.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-base sm:text-lg text-steel-200 max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          ArdyStudio membangun pengalaman web premium dengan desain 3D parallax,
-          arsitektur modern, dan performa kelas produksi. Dari landing page
-          hingga SaaS produk siap diluncurkan.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <button onClick={onOrderClick} className="btn-primary lg text-base group">
-            <span className="flex items-center gap-2">
-              Mulai Proyek Anda
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </span>
-          </button>
-          <a href="#services" className="btn-ghost lg text-base">
-            Lihat Paket Layanan
-          </a>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9 }}
-          className="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mx-auto mt-16"
-        >
-          {[
-            { value: '50+', label: 'Projects Delivered' },
-            { value: '3', label: 'Service Tiers' },
-            { value: '100%', label: 'Client Satisfaction' },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="font-display font-bold text-2xl sm:text-3xl text-gradient-bright">
-                {stat.value}
-              </div>
-              <div className="text-xs sm:text-sm text-steel-300 mt-1">{stat.label}</div>
+        
+        {/* SISI KIRI: JUDUL UTAMA (BOLD & TEGAS) */}
+        <div className="lg:col-span-5 flex flex-col justify-center text-left max-w-xl">
+          <h1 className="font-sans font-extrabold text-4xl sm:text-5xl lg:text-[43px] tracking-tight leading-[1.12] text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+            <span className="text-gradient-bright bg-gradient-to-r from-white via-steel-100 to-steel-300">Build Your Website</span> 
+            <br />
+            <span className="bg-gradient-to-r from-steel-200 via-slate-300 to-slate-400 bg-clip-text text-transparent">With AI-Native Way</span>
+            <br />
+            <span className="bg-gradient-to-r from-slate-300 to-slate-400 bg-clip-text text-transparent">Faster, Smarter, Better</span>
+          </h1>
+          
+          {/* STATS AREA */}
+          <div className="grid grid-cols-3 gap-4 mt-10 pt-6 border-t border-white/5 max-w-xs">
+            <div className="text-left">
+              <div className="font-sans font-bold text-base sm:text-lg text-white">50+</div>
+              <div className="text-[9px] text-steel-400 uppercase tracking-widest mt-0.5">Delivered</div>
             </div>
-          ))}
-        </motion.div>
+
+            <div className="text-left">
+              <div className="font-sans font-bold text-base sm:text-lg text-white">{tierCount}</div>
+              <div className="text-[9px] text-steel-400 uppercase tracking-widest mt-0.5">Tiers</div>
+            </div>
+
+            <div className="text-left">
+              <div className="font-sans font-bold text-base sm:text-lg text-white">100%</div>
+              <div className="text-[9px] text-steel-400 uppercase tracking-widest mt-0.5">Satisfaction</div>
+            </div>
+          </div>
+        </div>
+
+        {/* TENGAH: LORONG VISUAL KOSONG */}
+        <div className="hidden lg:block lg:col-span-3 h-full pointer-events-none" />
+
+        {/* SISI KANAN: DESKRIPSI & TOMBOL (FULL ENGLISH) */}
+        <div className="lg:col-span-4 flex flex-col justify-center text-left lg:pl-4 max-w-md justify-self-end">
+          <p className="text-xs sm:text-sm text-steel-200/90 mb-8 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] font-normal">
+            ArdyStudio crafts premium digital experiences driven by immersive 3D parallax, 
+            modern architecture, and production-grade performance. From high-converting 
+            landing pages to launch-ready SaaS products.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full">
+            <button onClick={onOrderClick} className="btn-primary md text-xs group shadow-glow-sm px-5 py-3 flex items-center justify-center gap-2 whitespace-nowrap">
+              Start Your Project
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+            <a href="#services" className="btn-ghost md text-xs backdrop-blur-xs px-5 py-3 text-center rounded-xl border border-white/10 hover:bg-white/5 text-steel-200 transition-all whitespace-nowrap">
+              Explore Services
+            </a>
+          </div>
+        </div>
+
       </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
-      >
-        <div className="w-6 h-10 rounded-full border-2 border-steel-300/30 flex items-start justify-center p-1.5">
+      {/* INDIKATOR SCROLL */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+        <div className="w-5 h-8 rounded-full border border-white/10 flex items-start justify-center p-1 backdrop-blur-xs">
           <motion.div
-            animate={{ y: [0, 12, 0] }}
+            animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1 h-2 rounded-full bg-steel-300"
+            className="w-1 h-1.5 rounded-full bg-steel-400"
           />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

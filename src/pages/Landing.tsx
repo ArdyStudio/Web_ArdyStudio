@@ -1,10 +1,10 @@
 import { useState, useCallback } from 'react';
 import Navbar from '../components/landing/Navbar';
 import Hero from '../components/landing/Hero';
-import ServicesBento from '../components/landing/ServicesBento';
+import AboutUs from '../components/landing/AboutUs';
 import WhyUs from '../components/landing/WhyUs';
+import ServicesBento from '../components/landing/ServicesBento';
 import Process from '../components/landing/Process';
-import PricingSection from '../components/landing/PricingSection';
 import OrderForm from '../components/landing/OrderForm';
 import Footer from '../components/landing/Footer';
 import type { PackageSlug } from '../lib/supabaseClient';
@@ -34,7 +34,6 @@ export default function Landing() {
     <div className="relative min-h-screen bg-transparent overflow-x-hidden">
       
       {/* 1. BACKGROUND VIDEO & FALLBACK GRID */}
-      {/* Kelas 'moon-walk-fallback' dipasang di sini sebagai base layer */}
       <div className="fixed inset-0 w-full h-full z-0 moon-walk-fallback pointer-events-none">
         <video 
           autoPlay 
@@ -43,20 +42,25 @@ export default function Landing() {
           playsInline 
           preload="auto"
           className="w-full h-full object-cover opacity-70"
-          /* Anda bisa ubah opacity-70 ke 80 atau 90 jika ingin videonya lebih terang */
         >
           <source src="/moon-walk.mp4" type="video/mp4" />
         </video>
       </div>
 
-      {/* 2. KONTEN UTAMA APLIKASI (Berada di atas video karena z-10) */}
+      {/* 2. KONTEN UTAMA APLIKASI */}
       <div className="relative z-10 bg-transparent">
         <Navbar onOrderClick={handleOrderClick} />
+        
+        {/* Section Utama */}
         <Hero onOrderClick={handleOrderClick} />
-        <ServicesBento onSelectPackage={handleSelectPackage} />
+        
+        {/* Urutan Baru: About Us -> Why Us -> Services -> Process */}
+        <AboutUs />
         <WhyUs />
+        <ServicesBento onSelectPackage={handleSelectPackage} />
         <Process />
-        <PricingSection onSelectPackage={handleSelectPackage} />
+        
+        {/* Form & Footer */}
         <OrderForm
           initialPackage={selectedPackage}
           onPackageConsumed={handlePackageConsumed}
